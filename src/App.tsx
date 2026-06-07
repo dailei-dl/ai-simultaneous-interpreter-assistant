@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import './styles.css';
 import { ControlBar } from './components/ControlBar';
 import { CorrectionTimeline } from './components/CorrectionTimeline';
@@ -10,6 +11,20 @@ import { useSpeechOutput } from './hooks/useSpeechOutput';
 export default function App() {
   const session = useInterpretationSession();
   const speech = useSpeechOutput(session.state.segments);
+  const didAutoplay = useRef(false);
+
+  useEffect(() => {
+    if (didAutoplay.current) {
+      return;
+    }
+
+    didAutoplay.current = true;
+    const shouldAutoplay = new URLSearchParams(window.location.search).get('autoplay') === '1';
+
+    if (shouldAutoplay) {
+      session.start();
+    }
+  }, [session]);
 
   return (
     <main className="app-shell">

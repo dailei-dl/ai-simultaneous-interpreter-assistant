@@ -2,5 +2,7 @@ node_modules/
 dist/
 *.tsbuildinfo
 .superpowers/
+output/
+*.log
 .env
 .env.local

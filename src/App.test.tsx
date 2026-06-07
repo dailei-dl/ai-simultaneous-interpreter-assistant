@@ -47,4 +47,16 @@ describe('App', () => {
     expect(screen.getByText('等待开始')).toBeInTheDocument();
     expect(screen.queryByText('大家早上好，今天我们讨论实时 AI 系统。')).not.toBeInTheDocument();
   });
+
+  it('auto-starts the demo when autoplay is requested', async () => {
+    vi.useFakeTimers();
+    window.history.pushState({}, '', '/?autoplay=1');
+    render(<App />);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+
+    expect(screen.getByText('大家早上好，今天我们讨论实时 AI 系统。')).toBeInTheDocument();
+  });
 });
