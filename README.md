@@ -4,7 +4,7 @@
 
 ## Demo 视频
 
-视频链接：待上传后补充到这里。
+视频链接：[AI 同声传译助手 demo 视频](https://github.com/dailei-dl/ai-simultaneous-interpreter-assistant/releases/download/demo-video-v1/ai-interpreter-demo.mp4)
 
 建议录制内容见 [docs/demo-script.md](docs/demo-script.md)。
 
