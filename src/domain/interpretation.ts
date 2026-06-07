@@ -54,6 +54,9 @@ export type InterpretationEvent =
       type: 'status';
       status: SessionStatus;
       errorMessage?: string;
+    }
+  | {
+      type: 'reset';
     };
 
 export type InterpretationMetrics = {
@@ -98,6 +101,8 @@ export function interpretationReducer(
         status: event.status,
         errorMessage: event.errorMessage
       };
+    case 'reset':
+      return initialInterpretationState;
     default:
       return state;
   }

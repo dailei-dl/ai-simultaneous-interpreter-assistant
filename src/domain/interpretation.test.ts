@@ -104,6 +104,17 @@ describe('interpretationReducer', () => {
       }
     ]);
   });
+
+  it('resets all session state', () => {
+    const active = interpretationReducer(emptyState, {
+      type: 'partial',
+      segmentId: 'seg-1',
+      sourceText: 'A live sentence.',
+      startedAtMs: 0
+    });
+
+    expect(interpretationReducer(active, { type: 'reset' })).toEqual(emptyState);
+  });
 });
 
 describe('deriveInterpretationMetrics', () => {
