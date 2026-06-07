@@ -38,7 +38,7 @@ export function useInterpretationSession(
 
   const start = useCallback(() => {
     providerRef.current?.cancel();
-    dispatch({ type: 'status', status: 'idle' });
+    dispatch({ type: 'reset' });
     beginProvider();
   }, [beginProvider]);
 
